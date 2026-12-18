@@ -26,7 +26,7 @@ actor ClaudeProvider: UsageProvider {
     /// waits for Claude Code; the card keeps its last reading meanwhile.
     static let waitingForRenewal = ProviderFailure(
         .transient,
-        "Waiting for Claude Code to renew its login. Run `claude` if this lasts."
+        "Claude Code's login expired. Renew it below, or run \"claude\" in Terminal."
     )
 
     /// Claude Code renews a login with its refresh token. A login without one

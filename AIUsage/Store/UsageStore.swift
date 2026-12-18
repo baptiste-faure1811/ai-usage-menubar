@@ -51,6 +51,8 @@ final class UsageStore {
     private var cadenceTask: Task<Void, Never>?
     private var refreshTask: Task<Void, Never>?
     private var refreshGeneration = 0
+    /// Fork: told after each refresh is applied (see `ForkFeatures`).
+    @ObservationIgnored var didApplyFetchResults: (@MainActor () -> Void)?
 
     init(
         providers: [any UsageProvider] = [
@@ -346,6 +348,7 @@ final class UsageStore {
         if let latest = successfulDates.max() {
             lastSuccessfulRefreshAt = latest
         }
+        didApplyFetchResults?()
     }
 
     private func cancelRefresh() {

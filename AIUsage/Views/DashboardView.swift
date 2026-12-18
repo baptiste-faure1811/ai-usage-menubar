@@ -70,8 +70,17 @@ struct DashboardView: View {
 
             if let version = availableUpdateVersion {
                 Button(action: checkForUpdates) {
-                    Label("Update", systemImage: "arrow.down.circle.fill")
+                    if isCheckingForUpdates {
+                        HStack(spacing: 5) {
+                            ProgressView()
+                                .controlSize(.mini)
+                            Text("Updating…")
+                        }
                         .foregroundStyle(.white)
+                    } else {
+                        Label("Update", systemImage: "arrow.down.circle.fill")
+                            .foregroundStyle(.white)
+                    }
                 }
                 .buttonStyle(.glassProminent)
                 .tint(UsagePalette.accent)

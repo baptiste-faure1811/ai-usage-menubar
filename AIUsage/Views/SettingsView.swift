@@ -323,7 +323,10 @@ struct SettingsView: View {
 
     private var footer: some View {
         HStack(spacing: 12) {
-            Button("Check for Updates…") {
+            Button(
+                updateController.availableVersion.map { "Update to \($0)" }
+                    ?? "Check for Updates…"
+            ) {
                 updateController.checkForUpdates()
             }
             .disabled(updateController.isChecking)
@@ -331,6 +334,14 @@ struct SettingsView: View {
             if updateController.isChecking {
                 ProgressView()
                     .controlSize(.small)
+            }
+
+            if let status = updateController.statusMessage {
+                Text(status)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+                    .help(status)
             }
 
             Link("Star on GitHub", destination: AppLinks.repository)

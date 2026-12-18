@@ -41,6 +41,7 @@ final class AIUsageAppDelegate: NSObject, NSApplicationDelegate {
             updateController: services.updateController,
             sharing: services.sharing
         )
+        ForkFeatures.shared.start(store: services.store)
         menuBarController.start()
         self.menuBarController = menuBarController
         services.sharing.start()

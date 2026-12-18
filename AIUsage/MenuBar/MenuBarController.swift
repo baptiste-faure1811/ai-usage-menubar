@@ -445,7 +445,9 @@ final class MenuBarController: NSObject, NSPopoverDelegate {
             )
         }
 
-        let hostingController = NSHostingController(rootView: rootView)
+        let hostingController = NSHostingController(
+            rootView: AnyView(rootView.environment(ForkFeatures.shared.renewer))
+        )
         hostingController.sizingOptions = [.preferredContentSize]
 
         let measuredSize = hostingController.sizeThatFits(

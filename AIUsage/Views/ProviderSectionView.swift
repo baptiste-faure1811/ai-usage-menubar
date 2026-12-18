@@ -7,6 +7,8 @@ struct ProviderSectionView: View {
 
     @Environment(\.accessibilityReduceTransparency)
     private var reduceTransparency
+    @Environment(ClaudeLoginRenewer.self)
+    private var renewer: ClaudeLoginRenewer?
 
     init(
         state: ProviderState,
@@ -60,6 +62,15 @@ struct ProviderSectionView: View {
                     .foregroundStyle(UsagePalette.warning)
                     .fixedSize(horizontal: false, vertical: true)
                     .help(failure.message)
+                    .padding(.horizontal, 14)
+                    .padding(.bottom, 12)
+            }
+
+            // Fork: renew Claude Code's login from the card.
+            if state.provider == .claude,
+               state.failure == ClaudeProvider.waitingForRenewal,
+               let renewer {
+                ClaudeRenewRow(renewer: renewer)
                     .padding(.horizontal, 14)
                     .padding(.bottom, 12)
             }
